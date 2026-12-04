@@ -158,7 +158,7 @@ if (processData && !processData.isActive) {
       >
         <div className="relative mb-4 h-[130px] w-full">
           <span
-            className="absolute left-0 top-[-20px] text-[90px] md:text-[130px] font-bold leading-none"
+            className="absolute left-0 top-[-14px] text-[90px] md:text-[130px] font-bold leading-none"
             style={{
               color: step.color,
             }}
