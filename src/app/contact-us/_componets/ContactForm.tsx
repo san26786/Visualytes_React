@@ -1,14 +1,32 @@
 "use client";
 
-import { Mail, Phone, Tag, User, MessageSquare, Check, Pencil, type LucideIcon } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  Tag,
+  User,
+  MessageSquare,
+  Check,
+  Pencil,
+  type LucideIcon,
+} from "lucide-react";
 import { useRef, useState } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { motion, type BezierDefinition } from "framer-motion";
 import toast from "react-hot-toast";
 import type { ContactContent } from "@/src/lib/contact-page";
-import { emptyValues, type FormField, type PublicForm } from "@/src/lib/forms/types";
+import {
+  emptyValues,
+  type FormField,
+  type PublicForm,
+} from "@/src/lib/forms/types";
 import PhoneField from "@/src/common/components/form/PhoneField";
-import { digitsOnly, fieldError, formErrors, isNumericFieldName } from "@/src/lib/forms/validation";
+import {
+  digitsOnly,
+  fieldError,
+  formErrors,
+  isNumericFieldName,
+} from "@/src/lib/forms/validation";
 
 const EASE: BezierDefinition = [0.22, 1, 0.36, 1];
 
@@ -29,7 +47,13 @@ const inputClass =
 const textareaClass =
   "w-full resize-none rounded-2xl border border-white/10 bg-slate-900 py-5 pl-11 pr-5 text-[14px] text-white placeholder:text-slate-500 transition-all duration-200 focus:border-cyan-400/60 focus:bg-slate-800/90 focus:outline-none focus:ring-2 focus:ring-cyan-400/20";
 
-const NAME_ICONS: Record<string, LucideIcon> = { name: User, email: Mail, phone: Phone, topic: Tag, message: MessageSquare };
+const NAME_ICONS: Record<string, LucideIcon> = {
+  name: User,
+  email: Mail,
+  phone: Phone,
+  topic: Tag,
+  message: MessageSquare,
+};
 
 function iconFor(field: FormField): LucideIcon {
   if (NAME_ICONS[field.name]) return NAME_ICONS[field.name];
@@ -46,11 +70,17 @@ type ContactFormProps = {
   endpoint?: string;
 };
 
-export default function ContactForm({ form: definition, content, endpoint = "/api/contact" }: ContactFormProps) {
+export default function ContactForm({
+  form: definition,
+  content,
+  endpoint = "/api/contact",
+}: ContactFormProps) {
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const fields = definition.fields;
-  const [form, setForm] = useState<Record<string, string | boolean>>(() => emptyValues(fields));
+  const [form, setForm] = useState<Record<string, string | boolean>>(() =>
+    emptyValues(fields),
+  );
 
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -66,7 +96,9 @@ export default function ContactForm({ form: definition, content, endpoint = "/ap
     });
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
   ) => {
     const { name } = e.target;
     const field = fields.find((f) => f.name === name);
@@ -96,7 +128,8 @@ export default function ContactForm({ form: definition, content, endpoint = "/ap
     setForm((prev) => ({ ...prev, [field.name]: value }));
   };
 
-  const handleBlur = (field: FormField) => setError(field.name, fieldError(field, form[field.name]));
+  const handleBlur = (field: FormField) =>
+    setError(field.name, fieldError(field, form[field.name]));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -132,16 +165,18 @@ export default function ContactForm({ form: definition, content, endpoint = "/ap
       if (data.success) {
         toast.custom(
           () => (
-            <div className="relative min-w-[420px] overflow-hidden rounded-xl border border-gray-200 bg-white px-5 py-4 shadow-xl">
+            <div className="relative w-full max-w-full overflow-hidden rounded-xl border border-gray-200 bg-white px-4 py-4 sm:px-5 shadow-xl">
               <div className="flex items-center gap-3">
-              <Check className="h-7 w-7 text-emerald-600" strokeWidth={3} />
+                <Check
+                  className="h-7 w-7 shrink-0 text-emerald-600"
+                  strokeWidth={3}
+                />
 
-      
-                <p className="text-center sm:text-left whitespace-nowrap text-sm font-medium text-gray-900">
+                <p className="min-w-0 text-left text-sm font-medium text-gray-900 break-words">
                   Thank you! Your message has been sent successfully.
                 </p>
               </div>
-      
+
               {/* Progress Bar */}
               <div className="absolute bottom-0 left-0 h-1 w-full bg-gray-200">
                 <div className="h-full bg-green-500 animate-[toast-progress_4s_linear_forwards]" />
@@ -150,12 +185,12 @@ export default function ContactForm({ form: definition, content, endpoint = "/ap
           ),
           {
             duration: 4000,
-          }
+          },
         );
-      
+
         setForm(emptyValues(fields));
         setErrors({});
-      
+
         setCaptchaToken(null);
         recaptchaRef.current?.reset();
       } else {
@@ -172,11 +207,7 @@ export default function ContactForm({ form: definition, content, endpoint = "/ap
   return (
     <section className="relative bg-transparent py-12 lg:py-20">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-
-        <motion.div
-          className="mb-14 text-center"
-          {...fadeUp(0)}
-        >
+        <motion.div className="mb-14 text-center" {...fadeUp(0)}>
           <span className="inline-block rounded-full border border-cyan-300/30 bg-cyan-300/10 px-5 py-1.5 text-[11px] font-bold uppercase tracking-[0.3em] text-cyan-300">
             {content.badge}
           </span>
@@ -187,9 +218,12 @@ export default function ContactForm({ form: definition, content, endpoint = "/ap
               {content.titleHighlight}
             </span>
           </h2>
-          {content.intro && <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-300">{content.intro}</p>}
+          {content.intro && (
+            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-300">
+              {content.intro}
+            </p>
+          )}
         </motion.div>
-
 
         <motion.div
           className="relative"
@@ -201,26 +235,23 @@ export default function ContactForm({ form: definition, content, endpoint = "/ap
             ease: EASE,
           }}
         >
-
           <div className="pointer-events-none absolute -inset-px rounded-[2.25rem] bg-gradient-to-br from-cyan-400/30 via-fuchsia-500/20 to-pink-500/30 blur-sm" />
 
           <div className="pointer-events-none absolute -inset-[3px] rounded-[2.35rem] bg-gradient-to-br from-cyan-400/15 via-transparent to-pink-400/15 blur-md" />
-
 
           <form
             onSubmit={handleSubmit}
             noValidate
             className="mb-20 relative z-10 space-y-5 rounded-[2.25rem] border border-white/10 bg-slate-950/95 p-6 shadow-[0_40px_100px_rgba(0,0,0,0.6)] backdrop-blur-xl md:p-10 lg:p-14"
           >
-
             <div className="pointer-events-none absolute left-0 top-0 h-60 w-60 rounded-full bg-cyan-400/8 blur-3xl" />
 
             <div className="pointer-events-none absolute bottom-0 right-0 h-60 w-60 rounded-full bg-fuchsia-500/8 blur-3xl" />
 
-
             {!definition.isActive ? (
               <p className="rounded-2xl border border-white/10 bg-slate-900 px-5 py-6 text-center text-sm text-slate-300">
-                This form is currently unavailable. Please reach out using the contact details on this page.
+                This form is currently unavailable. Please reach out using the
+                contact details on this page.
               </p>
             ) : (
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
@@ -230,18 +261,31 @@ export default function ContactForm({ form: definition, content, endpoint = "/ap
                   const value = form[field.name];
                   const error = errors[field.name];
                   const errorId = `${field.name}-error`;
-                  const a11y = { "aria-invalid": !!error, "aria-describedby": error ? errorId : undefined, onBlur: () => handleBlur(field) };
+                  const a11y = {
+                    "aria-invalid": !!error,
+                    "aria-describedby": error ? errorId : undefined,
+                    onBlur: () => handleBlur(field),
+                  };
                   const message = error ? (
-                    <p id={errorId} role="alert" className="mt-2 pl-2 text-xs font-medium text-red-400">
+                    <p
+                      id={errorId}
+                      role="alert"
+                      className="mt-2 pl-2 text-xs font-medium text-red-400"
+                    >
                       {error}
                     </p>
                   ) : null;
-                  const invalid = error ? " border-red-500/70! focus:border-red-500/70! focus:ring-red-500/20!" : "";
+                  const invalid = error
+                    ? " border-red-500/70! focus:border-red-500/70! focus:ring-red-500/20!"
+                    : "";
 
                   if (field.type === "textarea") {
                     return (
                       <div key={field.name} className={wrapper}>
-                        <Icon size={15} className="absolute left-5 top-5 text-slate-500" />
+                        <Icon
+                          size={15}
+                          className="absolute left-5 top-5 text-slate-500"
+                        />
                         <textarea
                           rows={6}
                           name={field.name}
@@ -259,7 +303,10 @@ export default function ContactForm({ form: definition, content, endpoint = "/ap
 
                   if (field.type === "checkbox") {
                     return (
-                      <label key={field.name} className={`${wrapper} flex cursor-pointer items-center gap-3 text-sm text-slate-300`}>
+                      <label
+                        key={field.name}
+                        className={`${wrapper} flex cursor-pointer items-center gap-3 text-sm text-slate-300`}
+                      >
                         <input
                           type="checkbox"
                           name={field.name}
@@ -278,7 +325,10 @@ export default function ContactForm({ form: definition, content, endpoint = "/ap
                   if (field.type === "select") {
                     return (
                       <div key={field.name} className={wrapper}>
-                        <Icon size={15} className="pointer-events-none absolute left-5 top-[31px] -translate-y-1/2 text-slate-500" />
+                        <Icon
+                          size={15}
+                          className="pointer-events-none absolute left-5 top-[31px] -translate-y-1/2 text-slate-500"
+                        />
                         <select
                           name={field.name}
                           value={String(value ?? "")}
@@ -309,7 +359,12 @@ export default function ContactForm({ form: definition, content, endpoint = "/ap
                           value={String(value ?? "")}
                           onChange={(next) => handlePhoneChange(field, next)}
                           onBlur={() => handleBlur(field)}
-                          onNonDigit={() => setError(field.name, `${field.label} must contain numbers only.`)}
+                          onNonDigit={() =>
+                            setError(
+                              field.name,
+                              `${field.label} must contain numbers only.`,
+                            )
+                          }
                           placeholder={field.placeholder || field.label}
                           required={field.required}
                           invalid={!!error}
@@ -324,10 +379,15 @@ export default function ContactForm({ form: definition, content, endpoint = "/ap
 
                   return (
                     <div key={field.name} className={wrapper}>
-                      <Icon size={15} className="absolute left-5 top-[31px] -translate-y-1/2 text-slate-500" />
+                      <Icon
+                        size={15}
+                        className="absolute left-5 top-[31px] -translate-y-1/2 text-slate-500"
+                      />
                       <input
                         type={field.type}
-                        inputMode={isNumericFieldName(field.name) ? "numeric" : undefined}
+                        inputMode={
+                          isNumericFieldName(field.name) ? "numeric" : undefined
+                        }
                         name={field.name}
                         placeholder={field.placeholder || field.label}
                         value={String(value ?? "")}
@@ -344,12 +404,9 @@ export default function ContactForm({ form: definition, content, endpoint = "/ap
               </div>
             )}
 
-
             <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
-
             <div className="flex flex-col items-center justify-between gap-8 pt-2 lg:flex-row">
-
               <ReCAPTCHA
                 ref={recaptchaRef}
                 sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!}
@@ -357,9 +414,7 @@ export default function ContactForm({ form: definition, content, endpoint = "/ap
                 theme="dark"
               />
 
-
               <div className="flex gap-4">
-
                 <motion.button
                   type="submit"
                   disabled={loading || !definition.isActive}
@@ -372,9 +427,7 @@ export default function ContactForm({ form: definition, content, endpoint = "/ap
                   </span>
 
                   <span className="absolute inset-0 -translate-x-full animate-[shimmer_2.4s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-
                 </motion.button>
-
 
                 <motion.button
                   type="reset"
@@ -391,15 +444,10 @@ export default function ContactForm({ form: definition, content, endpoint = "/ap
                 >
                   {content.clearButtonText}
                 </motion.button>
-
               </div>
-
             </div>
-
           </form>
-
         </motion.div>
-
       </div>
     </section>
   );
