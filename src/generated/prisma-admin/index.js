@@ -668,7 +668,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/home/nandu/projects/visualyte/src/generated/prisma-admin",
+      "value": "C:\\Code\\Geecon\\Work\\Visualytes_React\\src\\generated\\prisma-admin",
       "fromEnvVar": null
     },
     "config": {
@@ -677,12 +677,12 @@ const config = {
     "binaryTargets": [
       {
         "fromEnvVar": null,
-        "value": "debian-openssl-1.1.x",
+        "value": "windows",
         "native": true
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/home/nandu/projects/visualyte/prisma/schema.prisma",
+    "sourceFilePath": "C:\\Code\\Geecon\\Work\\Visualytes_React\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
@@ -745,8 +745,8 @@ exports.PrismaClient = PrismaClient
 Object.assign(exports, Prisma)
 
 // file annotations for bundling tools to include these files
-path.join(__dirname, "libquery_engine-debian-openssl-1.1.x.so.node");
-path.join(process.cwd(), "src/generated/prisma-admin/libquery_engine-debian-openssl-1.1.x.so.node")
+path.join(__dirname, "query_engine-windows.dll.node");
+path.join(process.cwd(), "src/generated/prisma-admin/query_engine-windows.dll.node")
 // file annotations for bundling tools to include these files
 path.join(__dirname, "schema.prisma");
 path.join(process.cwd(), "src/generated/prisma-admin/schema.prisma")

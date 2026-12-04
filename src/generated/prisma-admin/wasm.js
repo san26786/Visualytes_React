@@ -667,7 +667,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/home/nandu/projects/visualyte/src/generated/prisma-admin",
+      "value": "C:\\Code\\Geecon\\Work\\Visualytes_React\\src\\generated\\prisma-admin",
       "fromEnvVar": null
     },
     "config": {
@@ -676,12 +676,12 @@ const config = {
     "binaryTargets": [
       {
         "fromEnvVar": null,
-        "value": "debian-openssl-1.1.x",
+        "value": "windows",
         "native": true
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/home/nandu/projects/visualyte/prisma/schema.prisma",
+    "sourceFilePath": "C:\\Code\\Geecon\\Work\\Visualytes_React\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
